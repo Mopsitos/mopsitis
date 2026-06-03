@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <a href="{{ url_for('menu') }}" class="btn-next btn-fixed">МЕНЮ ➡️</a>
+
+    <section class="recipe-card">
+        <header class="header-center">
+            <h1>{{ recipe.title }}</h1>
+            <p class="subtitle">Котости из Flask</p>
+            <img src="{{ url_for('static', filename=recipe.img) }}" alt="{{ recipe.title }}" class="main-image">
+        </header>
+
+        <hr class="separator-bold">
+
+        <div class="nutrition">
+            <h2>📊Характеристика:</h2>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Показатель</th><th>Значение</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Комментарий котости</td><td>{{ recipe.protein }}</td></tr>
+                    <tr class="highlight-row">
+                        <td><strong>Описание</strong></td>
+                        <td><strong>{{ recipe.calories }} </strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="{{ url_for('show_recipe', r_id=next_id) }}" class="btn-next">СЛЕДУЮЩИЙ КОТ ➡️</a>
+        </div>
+
+        <footer class="footer-info">
+            <div class="tip-box">
+                <p>💡 <strong>Совет:</strong> Если корм не идёт к котости, то котость идёт к корму</p>
+            </div>
+        </footer>
+
+    </section>
+{% endblock %}

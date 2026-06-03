@@ -1,0 +1,104 @@
+/* 1. Базовые сбросы и общие стили */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #fff5e6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* 2. Контейнер карточки */
+.recipe-card {
+    background-color: #ffffff;
+    max-width: 600px;
+    width: 100%;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* 3. Заголовки и выравнивание */
+.header-center {
+    text-align: center;
+}
+
+h1 {
+    color: #8b4513;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.main-image {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    border-radius: 15px;
+    display: block;
+    margin: 0 auto;
+}
+
+/* 4. Разделители */
+.separator-bold {
+    border: none;
+    border-top: 3px solid #8b4513;
+    margin: 25px 0;
+}
+
+/* 5. Таблица БЖУ */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.data-table th, .data-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.data-table thead {
+    background-color: #ffcc00;
+}
+
+.highlight-row {
+    background-color: #fff9e6;
+}
+
+/* 6. Футер и советы */
+.tip-box {
+    background-color: #fffde7;
+    border-left: 4px solid #ffcc00;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+/* 7. КНОПКА  */
+.btn-next {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: #8b4513;
+    color: #ffffff !important;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-next:hover {
+    background-color: #a0522d;
+    transform: translateY(-2px);
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ hero.name }} | Hero Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="hero-card">
+        <div class="hero-header" style="background-color: {{ hero.color }}">
+            <h1>{{ hero.name }}</h1>
+        </div>
+
+        <img src="{{ url_for('static', filename=hero.img) }}" alt="{{ hero.name }}" class="hero-img" width="500">
+
+        <div class="hero-info">
+            <p class="alias">Тип Животного: {{ hero.alias }}</p>
+            <p class="description">{{ hero.description }}</p>
+
+            <ul class="abilities-list">
+                {% for item in hero.abilities %}
+                    <li class="ability-tag">{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="btn-container">
+            <a href="{{ url_for('show_hero', h_id=next_id) }}" class="btn">Следующий питомец →</a>
+        </div>
+    </div>
+</body>
+</html>

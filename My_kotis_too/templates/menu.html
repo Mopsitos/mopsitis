@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="menu-container">
+    <div class="menu-panel">
+        <h1 class="menu-title">МЕНЮ</h1>
+
+        <nav class="button_menu">
+            <a href="{{ url_for('index') }}" class="btn-next">
+                Котости
+            </a>
+            <a href="{{ url_for('corm_index') }}" class="btn-next">
+                Корм
+            </a>
+            <a href="{{ url_for('good_av') }}" class="btn-next">
+                Об авторе
+            </a>
+        </nav>
+    </div>
+</div>
+{% endblock %}

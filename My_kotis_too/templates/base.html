@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cat App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/style.css') }}">
+</head>
+<body>
+
+    <!-- Аудиоплеер вынесен за пределы обновляемого блока -->
+    <audio id="bg-audio" loop>
+        <source src="{{ url_for('static', filename='Milky.mp3') }}" type="audio/mpeg">
+    </audio>
+
+
+        {% block content %} {% endblock %}
+
+    <script>
+        const audio = document.getElementById('bg-audio');
+        let isMusicPlaying = false;
+
+        // Запуск музыки по первому клику пользователя (требование браузеров)
+        document.body.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play().catch(e => console.log("Audio play blocked", e));
+            }
+        }, { once: true });
+
+        // Отслеживание состояния воспроизведения
+        audio.addEventListener('play', () => isMusicPlaying = true);
+        audio.addEventListener('pause', () => isMusicPlaying = false);
+
+        // Перехват кликов по ссылкам для PJAX-навигации
+        document.addEventListener('click', async (e) => {
+            const link = e.target.closest('a');
+            if (!link || !link.href || !link.href.startsWith(window.location.origin)) return;
+
+            e.preventDefault();
+
+            try {
+                const response = await fetch(link.href);
+                const htmlText = await response.text();
+                const parser = new DOMParser();
+                const newDoc = parser.parseFromString(htmlText, 'text/html');
+                const newContent = newDoc.getElementById('app-content').innerHTML;
+
+                document.getElementById('app-content').innerHTML = newContent;
+                window.history.pushState({}, '', link.href);
+
+                // Восстановление воспроизведения, если музыка играла
+                if (isMusicPlaying) {
+                    audio.play().catch(e => console.log("Audio play blocked after navigation", e));
+                }
+            } catch (err) {
+                console.error("Routing error:", err);
+                window.location.href = link.href;
+            }
+        });
+
+        // Обработка кнопок "Назад/Вперёд"
+        window.addEventListener('popstate', async () => {
+            try {
+                const response = await fetch(window.location.href);
+                const htmlText = await response.text();
+                const parser = new DOMParser();
+                const newDoc = parser.parseFromString(htmlText, 'text/html');
+                const newContent = newDoc.getElementById('app-content').innerHTML;
+
+                document.getElementById('app-content').innerHTML = newContent;
+
+                // Восстановление воспроизведения, если музыка играла
+                if (isMusicPlaying) {
+                    audio.play().catch(e => console.log("Audio play blocked after popstate", e));
+                }
+            } catch (err) {
+                console.error("Popstate error:", err);
+            }
+        });
+    </script>
+
+</body>
+</html>
