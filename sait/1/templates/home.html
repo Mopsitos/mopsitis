@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Наш Цветочный магазин</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Добро пожаловать в Цветочный магазин!</h1>
+        <p>У нас самые лучшие цветы.</p>
+       <a href="{{ url_for('menu_redirect') }}" class="btn">Посмотреть цветы</a>
+        <a href="{{ url_for('empl_redirect') }}" class="btn">Посмотреть сотрудников</a>
+    </div>
+</body>
+</html>
